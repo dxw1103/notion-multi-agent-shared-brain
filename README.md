@@ -1,15 +1,18 @@
+![Notion Agent Brain · 多个 AI，一个共享大脑。换个 AI，不用再从头解释。](docs/images/cover.jpg)
+
 # Notion 多 Agent 共享大脑
 
-**换个 AI，接着上次的进度干。** 把任务交接写进自己的 Notion，换工具时只报主题。
+**[▶ 在线体验](https://dxw1103.github.io/notion-multi-agent-shared-brain/)　·　[下载 Skill ZIP](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip)　·　[复制 SKILL.md](SKILL.md)　·　[English](README_EN.md)**
 
-[下载 Skill ZIP](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip) · [直接复制 SKILL.md](SKILL.md) · [English](README_EN.md) · [反馈使用情况](https://github.com/dxw1103/notion-multi-agent-shared-brain/issues/new/choose)
+把任务进度留在自己的 Notion。换一个助手时，只需告诉它接手哪个主题。
 
-> **你对 AI A 说**　把「周末手机摄影课」写回交接板。<br>
-> **A 留下**　用同一个杯子在两处拍照。投影仪还没定。<br>
-> **你对 AI B 说**　先读 Notion 共享大脑，接手「周末手机摄影课」，写两句开场白。<br>
-> **B 接着写**　拿起手机，把同一个杯子放在窗边和房间深处，各拍一张。把两张照片放在一起看，哪一张里杯子的影子边缘更清楚？
+## 上一个助手留下的限制，下一个能记住吗？
 
-[拿这条虚构记录试一遍 →](examples/handoff-example.md) 复制到新对话即可，无需连接 Notion。这个练习只演示交接效果。
+![摄影课接力模拟。A 写下投影仪待确认，B 读取后设计不用大屏幕的开场白。](docs/images/demo.gif)
+
+这是一个 **15 秒模拟演示**。策划助手知道投影仪还没定，写作助手能从交接板读到这条限制。于是它请学员直接用手机拍两张照片。
+
+[点开演示，自己走一遍 →](https://dxw1103.github.io/notion-multi-agent-shared-brain/)　无需登录，不连接 Notion。也可以[把虚构记录复制到新对话](examples/handoff-example.md)，试试你的 AI 会怎么开场。
 
 ## 第一次使用
 
@@ -30,17 +33,28 @@
 
 对 A 说「请用一条虚构记录做跨工具验收，给我发给 B 的口令」。把口令发给 B，再把 B 的回复带回 A。A 会核对只放在记录里的验收词。有写权限时，还能检查 B 是否留下回执。
 
-```mermaid
-flowchart LR
-  A["AI A · 写下进展"] --> H["交接板 · 一个主题一行"]
-  H --> B["AI B · 读取并接手"]
-  B -->|获准后更新| H
-  G["操作指南 · 谁能做什么"] -.-> A
-  G -.-> B
-  B --> U["你 · 确认后发布"]
-  style H fill:#d1fae5,stroke:#059669,color:#064e3b
-  style U fill:#ffedd5,stroke:#ea580c,color:#7c2d12
-```
+## 搭好之后，你会看到什么？
+
+![模拟交接板，摄影课等待写作助手接手，另有两条不同状态的任务](docs/images/board.png)
+
+上图是演示页截图，使用虚构数据，表格仅展示八个字段中的五个。点击演示页里的「展开摄影课的五段交接记录」可查看正文。
+
+<details>
+<summary>查看共享大脑主页和操作指南示例</summary>
+
+![演示主页](docs/images/home.png)
+
+![演示操作指南](docs/images/guide.png)
+
+</details>
+
+## 两个助手就能开始
+
+开工说「先读共享大脑，接手周末手机摄影课」，收工说「把周末手机摄影课写回交接板」。你可以按实际需要分配下图中的角色，同一个助手也能兼任。
+
+![你做决定，统筹、任务和伴随助手按权限使用指南、交接板和可选长期记忆。](docs/images/architecture.jpg)
+
+![使用前要复制对话并重复约束，使用后按主题读取已记录的方案和限制。](docs/images/compare.jpg)
 
 **使用边界**　每次接力由你发起。这个 Skill 不会在后台同步聊天、上传本地文件或授予权限。找不到记录时先核对工作区和页面访问权。请勿为了联调把页面设为公开。敏感级别只是标签，不能替代访问控制。
 
@@ -48,4 +62,4 @@ flowchart LR
 
 跑通一次接力后，欢迎点 **Star** 收藏。更有用的是[留下一条脱敏反馈](https://github.com/dxw1103/notion-multi-agent-shared-brain/issues/new/choose)，告诉大家你用了哪两个工具、读到了什么、卡在哪一步。请勿贴私人链接或真实任务内容。
 
-[MIT](LICENSE) · [@dxw1103](https://github.com/dxw1103)
+作者　[David · 定心丸聊 AI](https://github.com/dxw1103)　 /　 [MIT](LICENSE) · [@dxw1103](https://github.com/dxw1103)

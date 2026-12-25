@@ -1,8 +1,14 @@
-# Notion Shared Brain for AI Agents
+![Notion Agent Brain — Many agents. One shared brain.](docs/images/cover-en.jpg)
 
-[中文](README.md) · [Download the skill](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip) · [View SKILL.md](SKILL.md)
+# Notion Agent Brain
 
-Switch assistants without explaining the project again. One assistant saves a short handoff in your private Notion workspace. The next reads it by topic.
+[Download ZIP](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip) · [Interactive demo (中文)](https://dxw1103.github.io/notion-multi-agent-shared-brain/) · [Skill](SKILL.md) · [中文](README.md)
+
+One assistant saves a short handoff in your private Notion workspace. The next reads it by topic.
+
+![Simulated handoff using a fictional photography class](docs/images/demo.gif)
+
+**Simulation in Chinese, using fictional data.** A plans an exercise but cannot confirm a projector. B reads that constraint and opens with a hands-on activity using a cup and a phone. You decide whether to publish.
 
 **Try it in a blank chat** without connecting Notion.
 
@@ -30,3 +36,5 @@ You initiate each handoff. There is no background sync or automatic file sharing
 If this helped, star the repo or [share a sanitized test result](https://github.com/dxw1103/notion-multi-agent-shared-brain/issues/new/choose). Omit private links, personal data and credentials.
 
 [MIT](LICENSE) · [@dxw1103](https://github.com/dxw1103)
+
+[David · 定心丸聊 AI](https://github.com/dxw1103) · [Feedback](https://github.com/dxw1103/notion-multi-agent-shared-brain/issues/new/choose)
