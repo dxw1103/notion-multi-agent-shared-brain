@@ -28,6 +28,13 @@ After approval, expect links to a hub, operating guide, handoff board and option
 
 ## Daily use
 
+- **Read Notion** (读取 Notion) summarizes the current topic without writing.
+- **Write back to Notion** (写回 Notion) saves progress to the matching handoff, checks the result and returns its link.
+
+Spacing and capitalization are flexible. Name the topic in a fresh chat. If the topic is ambiguous, the assistant asks before selecting a record. Update the skill or your saved instructions without rebuilding the board.
+
+Longer prompts still work.
+
 - Tell A “Save our photography lesson progress to the handoff board.”
 - Tell B “Read the shared Notion hub and resume the photography lesson. Draft the opening.”
 

@@ -11,10 +11,10 @@
 <script>
 const pages=[
 `<small>个人工作区　 /　 首页</small><h1>🧠 Agent 共享大脑</h1><aside>策划助手定练习，写作助手写开场白。课程发布前，由我确认。</aside><p><b>操作指南</b>　谁能写入，哪些资料只读</p><p><b>交接板</b>　　周末手机摄影课 · 等待写作助手接手</p><p><b>长期记忆</b>　教学偏好 · 先动手，再讲原理</p>`,
-`<small>共享大脑　 /　 规则</small><h1>Agent 操作指南</h1><b>01　接手前先读同一主题的交接记录。</b><p>02　策划助手更新进度，写作助手只读。正式资料由我维护。</p><p>03　敏感内容只留脱敏摘要，任何凭据都不写入。</p><p>04　交接时写清目标、事实、产出、风险和下一步。</p><p>05　开工说「接手这个主题」，收工说「写回交接板」。</p>`,
-`<small>01　 /　 策划助手 A</small><h1>留下进度，也留下没定的事</h1><div class="bubble me">把「周末手机摄影课」写回交接板。</div><div class="bubble">练习已定。用手机给同一个杯子拍两张照片，一张在窗边，一张在房间深处。<br><mark>投影仪待确认</mark>，开场不能依赖大屏幕。</div>`,
+`<small>共享大脑　 /　 规则</small><h1>Agent 操作指南</h1><b>01　接手前先读同一主题的交接记录。</b><p>02　策划助手更新进度，写作助手只读。正式资料由我维护。</p><p>03　敏感内容只留脱敏摘要，任何凭据都不写入。</p><p>04　交接时写清目标、事实、产出、风险和下一步。</p><p>05　开工说「读取 Notion」，收工说「写回 Notion」。</p>`,
+`<small>01　 /　 策划助手 A · 当前主题为周末手机摄影课</small><h1>留下进度，也留下没定的事</h1><div class="bubble me">写回 Notion</div><div class="bubble">练习已定。用手机给同一个杯子拍两张照片，一张在窗边，一张在房间深处。<br><mark>投影仪待确认</mark>，开场不能依赖大屏幕。</div>`,
 `<small>02　 /　 共享大脑</small><h1>Agent 交接板</h1><div style="overflow:auto"><table><tr><th>主题</th><th>状态</th><th>当前负责人</th><th>下一步接手方</th><th>核心结论</th></tr><tr><td><b>周末手机摄影课</b></td><td><em>待确认</em></td><td>策划助手</td><td>写作助手</td><td>投影仪待确认</td></tr><tr><td>读书会海报</td><td>进行中</td><td>设计助手</td><td>我本人</td><td>校对活动日期</td></tr><tr><td>访谈提纲</td><td>已归档</td><td>编辑助手</td><td>我本人</td><td>问题已定稿</td></tr></table></div><details><summary>展开摄影课的五段交接记录</summary>目标 · 20 分钟摄影入门课<br>事实 · 每人一部手机和一个杯子<br>产出 · 窗边和房间深处各拍一次<br>风险 · 投影仪待确认<br>下一步 · 写两句开场白，第二句提问</details>`,
-`<small>03　 /　 写作助手 B · 新对话</small><h1>换个助手，只报主题</h1><div class="bubble me">先读共享大脑，接手「周末手机摄影课」，写两句开场白。</div><aside>读到同一条记录　·　窗边和房间深处各拍一次<br><b>约束　/　投影仪待确认</b></aside>`,
+`<small>03　 /　 写作助手 B · 新对话</small><h1>换个助手，只报主题</h1><div class="bubble me">读取 Notion，周末手机摄影课。请写两句开场白。</div><aside>读到同一条记录　·　窗边和房间深处各拍一次<br><b>约束　/　投影仪待确认</b></aside>`,
 `<small>04　 /　 写作助手 B · 草稿</small><h1>没有投影仪，也能直接开课</h1><div class="bubble">拿起手机，把同一个杯子放在窗边和房间深处，各拍一张。<br>把两张照片放在一起看，哪一张里杯子的影子边缘更清楚？</div><p><b>✓ 同一个杯子　　 ✓ 两处光线　　 ✓ 无需大屏幕</b></p><small>草稿交给你确认，尚未发布。</small>`]
 let i=0
 function show(n){i=n;document.querySelector('#view').innerHTML=pages[i];document.querySelector('#dots').textContent=i<2?'工作区预览':'接力　'+(i-1)+' / 4';document.querySelector('#prev').disabled=i===0;document.querySelector('#next').textContent=['查看规则 →','开始接力 →','查看写回 →','切换助手 →','查看开场白 →','返回首页 ↻'][i];document.querySelectorAll('nav button').forEach((e,j)=>e.setAttribute('aria-pressed',j===[0,1,3,2,3,3][i]))}show(0)
