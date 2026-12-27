@@ -2,14 +2,14 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>换个 Agent，记忆还在 · Notion Agent Brain</title>
 <meta property="og:title" content="Agent 随时换，记忆留在自己的 Notion"><meta property="og:image" content="https://dxw1103.github.io/notion-multi-agent-shared-brain/images/shared.png">
-<meta property="og:description" content="改一条信息，换一个助手。看看六个 Agent 怎样共用资料、项目进度与长期偏好。"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="切换六个助手，看看信息、上下文、记忆和技能怎样一起复用。"><meta name="twitter:card" content="summary_large_image">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:#123e39;font:18px/1.55 "PingFang SC",sans-serif}main{max-width:1090px;margin:auto;padding:22px 30px}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font-size:15px;color:#36645b}h1{font-size:39px;letter-spacing:-1px;line-height:1.2;margin:22px 0 8px}h2{margin:0;font-size:23px}p{margin:8px 0 16px}a{color:#006654;text-underline-offset:4px}nav{display:grid;grid-template-columns:repeat(6,1fr);margin:20px 0 14px}button,select{font:inherit;color:inherit;background:white;border:1px solid #b4cdc6;border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}button:hover{background:#dcf6ed}button[aria-pressed=true],#save{background:#005d50;color:white;border-color:#005d50}button:focus-visible,select:focus-visible{outline:3px solid #ed832e}article{display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:20px;overflow:hidden;border:1px solid #d6e7de}section{padding:25px 28px}section+section{background:#e1f3ec}small{display:block;font-size:15px;color:#47665f}label{display:flex;justify-content:space-between;align-items:center;margin:14px 0;gap:12px}select{font-size:17px;width:65%;padding:8px;background:#f6faf8}#save{font-size:17px}#status{font-size:15px;color:#486660}blockquote{margin:18px 0 14px;padding:17px 20px;border-radius:12px;background:white;font-size:21px;line-height:1.6}strong{color:#ae4909}footer{margin:18px 0;font-size:16px}footer button{font-size:15px;padding:7px 14px}details{margin-top:20px}summary{cursor:pointer;color:#056b60;font-weight:bold}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:#123e39;font:18px/1.55 "PingFang SC",sans-serif}main{max-width:1090px;margin:auto;padding:22px 30px}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font-size:15px;color:#36645b}h1{font-size:39px;letter-spacing:-1px;line-height:1.2;margin:22px 0 8px}h2{margin:0;font-size:23px}p{margin:8px 0 16px}a{color:#006654;text-underline-offset:4px}nav{display:grid;grid-template-columns:repeat(6,1fr);margin:20px 0 14px}button,select{font:inherit;color:inherit;background:white;border:1px solid #b4cdc6;border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}button:hover{background:#dcf6ed}button[aria-pressed=true],#save{background:#005d50;color:white;border-color:#005d50}button:focus-visible,select:focus-visible{outline:3px solid #ed832e}article{display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:20px;overflow:hidden;border:1px solid #d6e7de}section{padding:25px 28px}section+section{background:#e1f3ec}small{display:block;font-size:15px;color:#47665f}label{display:flex;justify-content:space-between;align-items:center;margin:14px 0;gap:12px}select{font-size:17px;width:65%;padding:8px;background:#f6faf8}#save{font-size:17px}#status{font-size:15px;color:#486660}blockquote{margin:18px 0 14px;padding:17px 20px;border-radius:12px;background:white;font-size:19px;line-height:1.5}strong{color:#ae4909}footer{margin:18px 0;font-size:16px}footer button{font-size:15px;padding:7px 14px}details{margin-top:20px}summary{cursor:pointer;color:#056b60;font-weight:bold}
 @media(max-width:760px){main{padding:16px}nav{grid-template-columns:repeat(3,1fr);gap:6px}button{padding:9px 2px;font-size:15px}article{display:flex;flex-direction:column}h1{font-size:28px}section{padding:18px 14px}body{font-size:16px}select{font-size:15px}blockquote{font-size:18px}#save{padding:9px 15px}h2{font-size:21px}}
 </style></head>
-<body><main><header><b>NOTION　/　AGENT BRAIN</b><span>模拟演示 · 不连接真实账号 · 刷新即重置</span></header>
+<body><main><header><b>NOTION　/　AGENT BRAIN 2.0</b><span>模拟演示 · 不连接真实账号 · 刷新即重置</span></header>
 <h1>换个 Agent，记忆还在自己的 Notion</h1>
-<p>试一试：把读书会改到周日，点「写回 Notion」，再选另一个助手，看看它会怎么写邀请。</p>
+<p>把时间改到周日，选「邀请＋报名回复」，保存后换个助手。它还记得报名方式吗？</p>
 <nav aria-label="切换模拟助手"></nav>
 <article>
 <section><h2>我的 Notion · 周末读书会</h2>
@@ -17,33 +17,36 @@
 <label>共享信息<select id="info"><option>周六下午三点</option><option>周日下午三点</option><option>周五晚上七点</option></select></label>
 <label>项目上下文<select id="context"><option>场地还没定</option><option>已订好湖边书店</option><option>已改为线上</option></select></label>
 <label>长期记忆<select id="memory"><option>先说时间，语气轻松</option><option>先问问题，语气轻松</option><option>分行列出安排</option></select></label>
+<label>共享技能<select id="skill"><option>只写邀请</option><option>邀请＋报名回复</option><option>邀请＋发布前检查</option></select></label>
 <div class="row"><button id="save">写回 Notion</button><span role="status" id="status">已载入示例</span></div></section>
 <section aria-live="polite"><h2 id="reader"></h2><small id="origin"></small>
 <blockquote id="reply"></blockquote><div id="reason"></div></section>
 </article>
 <footer><div><button id="reset">重置示例</button>　 <a href="https://github.com/dxw1103/notion-multi-agent-shared-brain">查看搭建步骤</a></div><a href="https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/SKILL.md">下载说明书 SKILL.md ↓</a></footer>
-<small>演示用同一套预设句子展示共享效果。实际使用时，每个助手都要单独授权。长期记忆需你明确确认后才能修改，普通写回只更新交接板。</small>
-<details><summary>什么会跟着你，什么不会？</summary><p>已保存到 Notion 且允许新助手读取的资料、进度和偏好可以复用。未保存的聊天、各家 AI 的内部记忆、本机文件和权限不会自动转移。换助手时只需授权新工具访问需要的内容，不用再用旧工具时可在相关设置里撤销授权。</p></details>
+<small>演示用同一套预设句子展示共享效果。实际使用时，每个助手都要单独授权。这里切换的是示例写作流程。实际使用要分别启用技能，普通写回只更新交接板。</small>
+<details><summary>什么会跟着你，什么不会？</summary><p>资料、进度和偏好要保存到 Notion 并授权新助手读取。技能需要新助手支持并启用，或者手动提供同一份步骤。未保存的聊天、各家 AI 的内部记忆、本机文件和权限不会自动转移。换助手时只需授权新工具访问需要的内容，不用再用旧工具时可在相关设置里撤销授权。</p></details>
 </main>
 <script>
 const names=['Grok Bot','Muse','Codex','Claude','WorkBuddy','豆包']
 const el=id=>document.getElementById(id),fields=Array.from(document.querySelectorAll('select'))
-let active=0,saved=[0,0,0],writer='示例记录'
+let active=0,saved=[0,0,0,0],writer='示例记录'
 function draw(){
  document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===active))
- const [time,c,m]=saved,when=fields[0].options[time].text
+ const [time,c,m,k]=saved,when=fields[0].options[time].text
  const place=['地点定了再告诉你','地点在湖边书店','这次在线上见'][c]
  el('reader').textContent=names[active]+' · 读取 Notion'
- el('origin').textContent='上次写入：'+writer+'　 /　 本次任务：写邀请'
+ el('origin').textContent='上次写入：'+writer+'　 /　 技能：'+fields[3].options[k].text
  el('reply').textContent=[when+'，一起读书吧！'+place+'，带一本喜欢的书就好。','最近读到什么好书了吗？'+when+'一起来聊聊吧！'+place+'。','时间：'+when+'\n安排：'+place+'\n准备：一本喜欢的书'][m]
+ if(k===1)el('reply').textContent+='\n想参加请回复「报名」，再告诉我你想分享的书名。'
+ if(k===2)el('reply').textContent+='\n发布前检查：'+['场地未定，暂不写地址。','核对书店地址和预订。','确认参会链接后再发。'][c]
  el('reply').style.whiteSpace='pre-line'
  el('reason').textContent='沿用你的偏好「'+fields[2].options[m].text+'」。'+['场地未定，所以不写具体地址。','场地已确认，可以写进邀请。','已经改为线上，不再提线下地址。'][c]
 }
 function dirty(){return fields.some((f,i)=>f.selectedIndex!==saved[i])}
-function note(){el('status').textContent=dirty()?'改动未保存，助手仍读旧版':'当前为已保存内容';el('save').textContent=fields[2].selectedIndex===saved[2]?'写回 Notion':'确认新偏好并写回'}
+function note(){el('status').textContent=dirty()?'改动未保存，助手仍读旧版':'当前为已保存内容';el('save').textContent=fields[2].selectedIndex!==saved[2]||fields[3].selectedIndex!==saved[3]?'确认设置并保存':'写回 Notion'}
 names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{active=i;draw();note()};document.querySelector('nav').append(b)})
 fields.forEach(f=>f.onchange=note)
 el('save').onclick=()=>{if(!dirty()){el('status').textContent='没有新内容';return}saved=fields.map(f=>f.selectedIndex);writer=names[active];draw();note();el('status').textContent='已保存，换个助手试试'}
-el('reset').onclick=()=>{saved=[0,0,0];active=0;writer='示例记录';fields.forEach(f=>f.selectedIndex=0);draw();note()}
+el('reset').onclick=()=>{saved=[0,0,0,0];active=0;writer='示例记录';fields.forEach(f=>f.selectedIndex=0);draw();note()}
 draw()
 </script></body></html>

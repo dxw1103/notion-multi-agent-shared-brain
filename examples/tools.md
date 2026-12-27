@@ -13,6 +13,15 @@
 
 「曾读写」指作者在 2026 年 12 月 24 日记录的个人环境 Notion 读写结果。Google Antigravity 也有该记录。不同客户端、账号及组织权限会影响结果，尚未逐一验证六款产品对本版 ZIP 的原生导入和完整交接。
 
+## 入口在哪里？
+
+- **Grok Bot**：按[官方设置指南](https://developers.notion.com/prompts/setup)，个人 Bot 的长期规则需要逐个配置。你可以让指定 Bot 记住读写约定，并要求它复述确认。只保存愿意交给该服务的内容。
+- **Claude**：连接 Notion 后，可在 Settings → Account → Instructions for Claude 配置长期指令。[官方帮助](https://www.notion.com/help/notion-mcp)
+- **Codex**：先检查 Notion 连接和可用的记忆、技能工具。将个人约定追加到私人指令中，别提交到公共项目里。[官方记忆说明](https://www.notion.com/help/view-your-notion-agent-memories)
+- **Muse、WorkBuddy、豆包**：不同版本的入口可能不同，先看当前客户端是否提供 Notion 连接、技能导入或个人指令。能打开一个公开网页不能证明能读你的私人记录。
+
+[Notion 产品博客](https://www.notion.com/blog/notion-ai-more-for-less) 提到了 Grokbot、Muse 和 Claude 的共享场景。作者环境读写、官方资料提及、实测调用同一技能是三种不同证据。请逐项[做一次练习](verify.md)，不要用一项测试替代其他项。
+
 ## 换一个助手，不用搬整个工作区
 
 1. 用原助手说「写回 Notion」，拿到同一主题的链接。确认想共用的资料在自己的 Notion 里。
