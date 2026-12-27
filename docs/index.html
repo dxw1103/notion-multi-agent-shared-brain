@@ -1,23 +1,49 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta property="og:image" content="https://dxw1103.github.io/notion-multi-agent-shared-brain/images/social.jpg"><meta property="og:title" content="多个 AI，一个共享大脑"><meta property="og:description" content="换个 AI，不用再从头解释。点开试一次跨工具接力。"><meta name="twitter:card" content="summary_large_image"><title>接力演示 · Notion Agent Brain</title>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>换个 Agent，记忆还在 · Notion Agent Brain</title>
+<meta property="og:title" content="Agent 随时换，记忆留在自己的 Notion"><meta property="og:image" content="https://dxw1103.github.io/notion-multi-agent-shared-brain/images/shared.png">
+<meta property="og:description" content="改一条信息，换一个助手。看看六个 Agent 怎样共用资料、项目进度与长期偏好。"><meta name="twitter:card" content="summary_large_image">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#163736;background:#e5f4ef;font:18px/1.5 "PingFang SC",sans-serif}main{max-width:1080px;margin:auto;padding:22px 32px}header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}header{margin-bottom:18px;font-size:16px}b,a{color:#056b60}a{text-underline-offset:4px}article{background:white;border-radius:16px;overflow:hidden;box-shadow:0 10px 34px #12453510}nav{background:#f6f8f7;border-bottom:1px solid #e6ebea;justify-content:flex-start;padding:10px 20px}button{font:inherit;font-weight:600;font-size:17px;border:0;cursor:pointer;background:transparent;color:#50615e;padding:8px 15px;border-radius:9px}button:hover,button[aria-pressed=true]{background:#d9eee9;color:#006759}section{padding:28px 42px;min-height:394px}h1{font-size:34px;line-height:1.3;margin:4px 0 18px;letter-spacing:-1px}p{margin:10px 0}small{color:#52736d;font-size:16px}aside{padding:16px 20px;border-left:4px solid #15a28d;background:#edf9f6;margin:14px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:17px}td,th{text-align:left;padding:12px 10px;border-bottom:1px solid #e4eae9}th{font-size:15px;color:#627471}tr:nth-child(2){background:#eff9f6}em{background:#ffead6;color:#913e0d;padding:3px 9px;border-radius:5px;font-style:normal}footer{margin-top:18px}#next{background:#07574f;color:white;padding:11px 22px}#prev:disabled{opacity:.4;cursor:default}summary{cursor:pointer}details{border-bottom:1px solid #dde8e5;padding:8px}#dots{font-weight:700;color:#056b60}mark{background:#ffead6;color:#80350a;padding:1px 5px} .bubble{max-width:85%;width:fit-content;margin:12px 0;padding:16px 20px;background:#f4f6f5;border-radius:4px 18px 18px;font-size:21px}.me{margin-left:auto;background:#d9f4eb;border-radius:18px 4px 18px 18px}#links{text-align:center;margin:28px 0;font-size:15px}
-@media(max-width:720px){main{padding:14px}header,nav{flex-wrap:wrap}header,small{font-size:14px}button{font-size:15px;padding:8px}section{padding:20px;min-height:380px}nav{padding:6px;gap:2px}h1{font-size:26px}.bubble{font-size:17px;max-width:97%}body{font-size:16px}#next{padding:10px}#dots{font-size:14px}}
-</style>
-<main><header><b>Notion Agent Brain　 /　接力演示</b><span>虚构数据 · 不连接 Notion</span></header>
-<article><nav><button onclick="show(0)">🧠 共享大脑</button><button onclick="show(1)">操作指南</button><button onclick="show(3)">交接板</button><button onclick="show(2)">▶ 模拟接力</button></nav>
-<section id="view" aria-live="polite"></section></article>
-<footer><button id="prev" onclick="show(i-1)">← 上一步</button><span id="dots"></span><button id="next" onclick="show((i+1)%6)"></button></footer>
-<details style="margin-top:28px"><summary>小测验 · 手机能打开电脑里的课件吗？</summary><p>电脑只把课程摘要写进了 Notion。手机上的助手能看到什么？</p><button onclick="answer(false)">整份课件</button><button onclick="answer(true)">只有摘要</button><p role="status" id="answer"></p></details>
-<div id="links"><a href="https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/SKILL.md">下载单文件 ↓</a>　·　<a href="https://github.com/dxw1103/notion-multi-agent-shared-brain">GitHub 仓库</a>　·　<a href="https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip">下载 Skill ZIP ↓</a>　·　David / 定心丸聊 AI</div></main>
+*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:#123e39;font:18px/1.55 "PingFang SC",sans-serif}main{max-width:1090px;margin:auto;padding:22px 30px}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font-size:15px;color:#36645b}h1{font-size:39px;letter-spacing:-1px;line-height:1.2;margin:22px 0 8px}h2{margin:0;font-size:23px}p{margin:8px 0 16px}a{color:#006654;text-underline-offset:4px}nav{display:grid;grid-template-columns:repeat(6,1fr);margin:20px 0 14px}button,select{font:inherit;color:inherit;background:white;border:1px solid #b4cdc6;border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}button:hover{background:#dcf6ed}button[aria-pressed=true],#save{background:#005d50;color:white;border-color:#005d50}button:focus-visible,select:focus-visible{outline:3px solid #ed832e}article{display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:20px;overflow:hidden;border:1px solid #d6e7de}section{padding:25px 28px}section+section{background:#e1f3ec}small{display:block;font-size:15px;color:#47665f}label{display:flex;justify-content:space-between;align-items:center;margin:14px 0;gap:12px}select{font-size:17px;width:65%;padding:8px;background:#f6faf8}#save{font-size:17px}#status{font-size:15px;color:#486660}blockquote{margin:18px 0 14px;padding:17px 20px;border-radius:12px;background:white;font-size:21px;line-height:1.6}strong{color:#ae4909}footer{margin:18px 0;font-size:16px}footer button{font-size:15px;padding:7px 14px}details{margin-top:20px}summary{cursor:pointer;color:#056b60;font-weight:bold}
+@media(max-width:760px){main{padding:16px}nav{grid-template-columns:repeat(3,1fr);gap:6px}button{padding:9px 2px;font-size:15px}article{display:flex;flex-direction:column}h1{font-size:28px}section{padding:18px 14px}body{font-size:16px}select{font-size:15px}blockquote{font-size:18px}#save{padding:9px 15px}h2{font-size:21px}}
+</style></head>
+<body><main><header><b>NOTION　/　AGENT BRAIN</b><span>模拟演示 · 不连接真实账号 · 刷新即重置</span></header>
+<h1>换个 Agent，记忆还在自己的 Notion</h1>
+<p>试一试：把读书会改到周日，点「写回 Notion」，再选另一个助手，看看它会怎么写邀请。</p>
+<nav aria-label="切换模拟助手"></nav>
+<article>
+<section><h2>我的 Notion · 周末读书会</h2>
+<small>在这里选择要共享的内容</small>
+<label>共享信息<select id="info"><option>周六下午三点</option><option>周日下午三点</option><option>周五晚上七点</option></select></label>
+<label>项目上下文<select id="context"><option>场地还没定</option><option>已订好湖边书店</option><option>已改为线上</option></select></label>
+<label>长期记忆<select id="memory"><option>先说时间，语气轻松</option><option>先问问题，语气轻松</option><option>分行列出安排</option></select></label>
+<div class="row"><button id="save">写回 Notion</button><span role="status" id="status">已载入示例</span></div></section>
+<section aria-live="polite"><h2 id="reader"></h2><small id="origin"></small>
+<blockquote id="reply"></blockquote><div id="reason"></div></section>
+</article>
+<footer><div><button id="reset">重置示例</button>　 <a href="https://github.com/dxw1103/notion-multi-agent-shared-brain">查看搭建步骤</a></div><a href="https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/SKILL.md">下载说明书 SKILL.md ↓</a></footer>
+<small>演示用同一套预设句子展示共享效果。实际使用时，每个助手都要单独授权。长期记忆需你明确确认后才能修改，普通写回只更新交接板。</small>
+<details><summary>什么会跟着你，什么不会？</summary><p>已保存到 Notion 且允许新助手读取的资料、进度和偏好可以复用。未保存的聊天、各家 AI 的内部记忆、本机文件和权限不会自动转移。换助手时只需授权新工具访问需要的内容，不用再用旧工具时可在相关设置里撤销授权。</p></details>
+</main>
 <script>
-function answer(ok){document.querySelector('#answer').textContent=ok?'答对了！要看原件，还需要能打开的私有链接或获准分享的文件。':'再想想。交接板只保存了摘要，电脑里的文件没有自动上传。'}
-const pages=[
-`<small>个人工作区　 /　 首页</small><h1>🧠 Agent 共享大脑</h1><aside>电脑上定练习，手机上写开场白。点「模拟接力」看看两个助手怎么配合。</aside><p><b>操作指南</b>　谁能写入，哪些资料只读</p><p><b>交接板</b>　　周末手机摄影课 · 等待写作助手接手</p><p><b>长期记忆</b>　教学偏好 · 先动手，再讲原理</p>`,
-`<small>共享大脑　 /　 规则</small><h1>Agent 操作指南</h1><b>01　接手前先读同一主题的交接记录。</b><p>02　策划助手更新进度，写作助手只读。正式资料由我维护。</p><p>03　敏感内容只留脱敏摘要，任何凭据都不写入。</p><p>04　交接时写清目标、事实、产出、风险和下一步。</p><p>05　开工说「读取 Notion」，收工说「写回 Notion」。</p>`,
-`<small>01　 /　 电脑上的 AI · 周末手机摄影课</small><h1>留下进度，也留下没定的事</h1><div class="bubble me">写回 Notion</div><div class="bubble">练习已定。用手机给同一个杯子拍两张照片，一张在窗边，一张在房间深处。<br><mark>投影仪待确认</mark>，开场不能依赖大屏幕。</div>`,
-`<small>02　 /　 共享大脑</small><h1>Agent 交接板</h1><div style="overflow:auto"><table><tr><th>主题</th><th>状态</th><th>当前负责人</th><th>下一步接手方</th><th>核心结论</th></tr><tr><td><b>周末手机摄影课</b></td><td><em>待确认</em></td><td>策划助手</td><td>写作助手</td><td>投影仪待确认</td></tr><tr><td>读书会海报</td><td>进行中</td><td>设计助手</td><td>我本人</td><td>校对活动日期</td></tr><tr><td>访谈提纲</td><td>已归档</td><td>编辑助手</td><td>我本人</td><td>问题已定稿</td></tr></table></div><details><summary>展开摄影课的五段交接记录</summary>目标 · 20 分钟摄影入门课<br>事实 · 每人一部手机和一个杯子<br>产出 · 窗边和房间深处各拍一次<br>风险 · 投影仪待确认<br>下一步 · 写两句开场白，第二句提问</details>`,
-`<small>03　 /　 手机上的 AI · 新对话</small><h1>手机上接着写开场白</h1><div class="bubble me">读取 Notion，周末手机摄影课。请写两句开场白。</div><aside>读到交接摘要　·　窗边和房间深处各拍一次<br><b>投影仪待确认。电脑里的课件未上传。</b></aside>`,
-`<small>04　 /　 手机上的 AI · 草稿</small><h1>没有投影仪，也能直接开课</h1><div class="bubble">拿起手机，把同一个杯子放在窗边和房间深处，各拍一张。<br>把两张照片放在一起看，哪一张里杯子的影子边缘更清楚？</div><p><b>✓ 同一个杯子　　 ✓ 两处光线　　 ✓ 无需大屏幕</b></p><small>草稿交给你确认，尚未发布。</small>`]
-let i=0
-function show(n){i=n;document.querySelector('#view').innerHTML=pages[i];document.querySelector('#dots').textContent=i<2?'工作区预览':'接力　'+(i-1)+' / 4';document.querySelector('#prev').disabled=i===0;document.querySelector('#next').textContent=['查看规则 →','开始接力 →','查看交接板 →','换到手机 →','查看开场白 →','返回首页 ↻'][i];document.querySelectorAll('nav button').forEach((e,j)=>e.setAttribute('aria-pressed',j===[0,1,3,2,3,3][i]))}show(0)
-</script></html>
+const names=['Grok Bot','Muse','Codex','Claude','WorkBuddy','豆包']
+const el=id=>document.getElementById(id),fields=Array.from(document.querySelectorAll('select'))
+let active=0,saved=[0,0,0],writer='示例记录'
+function draw(){
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===active))
+ const [time,c,m]=saved,when=fields[0].options[time].text
+ const place=['地点定了再告诉你','地点在湖边书店','这次在线上见'][c]
+ el('reader').textContent=names[active]+' · 读取 Notion'
+ el('origin').textContent='上次写入：'+writer+'　 /　 本次任务：写邀请'
+ el('reply').textContent=[when+'，一起读书吧！'+place+'，带一本喜欢的书就好。','最近读到什么好书了吗？'+when+'一起来聊聊吧！'+place+'。','时间：'+when+'\n安排：'+place+'\n准备：一本喜欢的书'][m]
+ el('reply').style.whiteSpace='pre-line'
+ el('reason').textContent='沿用你的偏好「'+fields[2].options[m].text+'」。'+['场地未定，所以不写具体地址。','场地已确认，可以写进邀请。','已经改为线上，不再提线下地址。'][c]
+}
+function dirty(){return fields.some((f,i)=>f.selectedIndex!==saved[i])}
+function note(){el('status').textContent=dirty()?'改动未保存，助手仍读旧版':'当前为已保存内容';el('save').textContent=fields[2].selectedIndex===saved[2]?'写回 Notion':'确认新偏好并写回'}
+names.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{active=i;draw();note()};document.querySelector('nav').append(b)})
+fields.forEach(f=>f.onchange=note)
+el('save').onclick=()=>{if(!dirty()){el('status').textContent='没有新内容';return}saved=fields.map(f=>f.selectedIndex);writer=names[active];draw();note();el('status').textContent='已保存，换个助手试试'}
+el('reset').onclick=()=>{saved=[0,0,0];active=0;writer='示例记录';fields.forEach(f=>f.selectedIndex=0);draw();note()}
+draw()
+</script></body></html>

@@ -1,46 +1,38 @@
+![Switch agents. Keep your context.](docs/images/shared-en.png)
+
 # Notion Agent Brain
 
-**Start on your laptop. Pick up the same task with another assistant on your phone.**
+Keep the information, project decisions and preferences you choose in **your own Notion workspace**. Switch between Grok Bot, Muse, Codex, Claude, WorkBuddy and Doubao without rebuilding your notes. Each assistant needs its own authorized connection. Clients and permissions vary.
 
-![Two assistants sharing a photography lesson through a private notebook](docs/images/device.png)
+[Switch agents in the simulation](https://dxw1103.github.io/notion-multi-agent-shared-brain/) · [Download SKILL.md](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/SKILL.md) · [Import ZIP](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip) · [中文](README.md)
 
-Your first assistant has planned a photography lesson. A projector is still unconfirmed. When you ask a second assistant for an opening, it can read that detail in Notion and start with a cup and a phone instead of a slide deck.
+## What follows you?
 
-[Try the simulation in Chinese](https://dxw1103.github.io/notion-multi-agent-shared-brain/) · [Download one file](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/SKILL.md) · [Import ZIP](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip) · [中文](README.md)
+Imagine planning a book club with one assistant and asking another to draft the invitation.
 
-## Three steps to your first handoff
+- **Information** — The meeting moved to Sunday at 3 pm.
+- **Context** — Invitations can go out, but the venue is still undecided.
+- **Memory** — You like casual invitations that lead with the time.
 
-1. **Check access.** Create a private test page in Notion. Connect both assistants separately. Ask each to read the title and first line from the page link. The first assistant also needs permission to create pages and a database. Keep the page private.
-2. **Give your assistant the instructions.** Attach the single file, paste the [full text](SKILL.md), or import the ZIP if supported. The instructions are in Chinese, so use a multilingual assistant. Send this request with your own details.
+Ask the next assistant to read the book club notes and draft a line. “Sunday at 3 pm, come share a book you love! We’ll send the venue once it’s confirmed.”
 
-> Follow the skill to set up a private Notion hub under [page link] for [A] and [B]. Use English labels and replies. I maintain official records. Leave sensitive details out. Check for existing pages first and wait for my approval before writing.
+![Simulated agent switching with fictional data, in Chinese](docs/images/switch.gif)
 
-3. **Try a fictional task.** After approval, expect a home page, guide, handoff table and optional memory link. Give both assistants the guide and table links using the personal instructions generated at setup. In a fresh chat you may need to paste them again.
+The demo uses preset responses and never contacts the six services.
 
-**On your laptop**
+## Connect once per assistant
 
-> Write back to Notion. Topic is Weekend Photography. Students will photograph the same cup in two places. A projector is unconfirmed. Save this and return the record link.
+1. Create a private test page in Notion. Connect each tool separately and ask it to read the first line. The setup assistant needs permission to create pages and a database.
+2. Attach the single file, paste [its contents](SKILL.md) or import the ZIP if supported. Use a multilingual assistant for the Chinese instructions.
 
-**On your phone**
+> Use the skill to set up one shared hub under [private page link] for [A] and [B]. Use English labels and replies. I maintain official records. Check for existing pages and wait for approval before writing.
 
-> Read Notion for Weekend Photography. What will students photograph? What is still unconfirmed?
+3. Give each assistant the generated instructions with the same guide and handoff board links. Add the optional memory link to the guide. To switch, give a new assistant the same authorized entry points and test a read. No second database is needed.
 
-If the second assistant mentions the cup and the projector, it retrieved the key details. Verify write access separately. For a stronger test, ask the first assistant to run the skill’s cross-tool test with a fresh check word.
+**Write back to Notion** updates the current handoff. **Read Notion** retrieves relevant authorized information, progress and preferences. Name the topic in a new chat. **Review Notion** optionally proposes memory updates for your approval.
 
-![Simulated handoff in Chinese using fictional data](docs/images/demo.gif)
+The author recorded Notion read/write access in personal setups with Grok Bot, Muse, Codex, WorkBuddy and Doubao. [Notion documents Claude access](https://www.notion.com/help/notion-mcp). This does not establish native skill installation or complete workflow support in every client. [Verification checklist in Chinese](examples/tools.md)
 
-## Everyday use
-
-- **Read Notion** summarizes progress, open questions and next steps. It does not execute pending tasks.
-- **Write back to Notion** updates the same topic, preserves notes and checks the saved record. If the topic is unclear, the assistant asks.
-- **Review Notion** is optional. It looks back over seven days and suggests up to three memory changes. You choose what to save. No background schedule is created.
-
-Only the summary and authorized links travel by default. For a short text, specify exactly which passage to include. A file on your laptop remains local unless you share it separately. Do not publish private pages to fix access problems.
-
-## Using another tool?
-
-The author previously recorded Notion read/write access in personal setups with Grok Bot, Codex, Google Antigravity, WorkBuddy, Muse and Doubao. Full v1.3.0 imports and end-to-end handoffs remain unverified for these clients. [Test checklist in Chinese](examples/tools.md)
-
-Upgrading? Refresh your skill and saved instructions, keeping your own links. No need to rebuild the table. For repeated corrections, optionally try [Agent Self-Evolving Loop](https://github.com/dxw1103/agent-self-evolving-loop). These tools do not sync preferences automatically.
+Your workspace holds the shared records. Private chats, provider-specific memories and local files do not transfer automatically. Authorized providers process the information they receive. Revoke unused connections after testing a replacement. Revocation does not erase previously stored copies.
 
 [Feedback without private data](https://github.com/dxw1103/notion-multi-agent-shared-brain/issues/new/choose) · [David](https://github.com/dxw1103) · [MIT](LICENSE)
