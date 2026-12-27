@@ -1,47 +1,46 @@
-![Notion Agent Brain — Many agents. One shared brain.](docs/images/cover-en.jpg)
-
 # Notion Agent Brain
 
-[Download ZIP](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip) · [Interactive demo (中文)](https://dxw1103.github.io/notion-multi-agent-shared-brain/) · [Skill](SKILL.md) · [中文](README.md)
+**Start on your laptop. Pick up the same task with another assistant on your phone.**
 
-One assistant saves a short handoff in your private Notion workspace. The next reads it by topic.
+![Two assistants sharing a photography lesson through a private notebook](docs/images/device.png)
 
-![Simulated handoff using a fictional photography class](docs/images/demo.gif)
+Your first assistant has planned a photography lesson. A projector is still unconfirmed. When you ask a second assistant for an opening, it can read that detail in Notion and start with a cup and a phone instead of a slide deck.
 
-**Simulation in Chinese, using fictional data.** A plans an exercise but cannot confirm a projector. B reads that constraint and opens with a hands-on activity using a cup and a phone. You decide whether to publish.
+[Try the simulation in Chinese](https://dxw1103.github.io/notion-multi-agent-shared-brain/) · [Download one file](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/SKILL.md) · [Import ZIP](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip) · [中文](README.md)
 
-**Try it in a blank chat** without connecting Notion.
+## Three steps to your first handoff
 
-> Take over this fictional photography class. Beginners have a phone and a cup. We decided to photograph the same cup by a window and farther inside. A projector is unconfirmed. Write a two-sentence opening that ends with an observation question. Use no tools.
+1. **Check access.** Create a private test page in Notion. Connect both assistants separately. Ask each to read the title and first line from the page link. The first assistant also needs permission to create pages and a database. Keep the page private.
+2. **Give your assistant the instructions.** Attach the single file, paste the [full text](SKILL.md), or import the ZIP if supported. The instructions are in Chinese, so use a multilingual assistant. Send this request with your own details.
 
-Check whether the lesson can start without a projector. In a live handoff the next assistant retrieves these constraints from the board.
+> Follow the skill to set up a private Notion hub under [page link] for [A] and [B]. Use English labels and replies. I maintain official records. Leave sensitive details out. Check for existing pages first and wait for my approval before writing.
 
-## Set up
+3. **Try a fictional task.** After approval, expect a home page, guide, handoff table and optional memory link. Give both assistants the guide and table links using the personal instructions generated at setup. In a fresh chat you may need to paste them again.
 
-1. Connect an assistant to a private Notion parent page. It needs page and database creation rights for full setup. Connect your second assistant separately. Read access is enough to resume a task.
-2. Unzip the download and attach `SKILL.md` to the first chat or paste its contents. The instructions are in Chinese. Use a multilingual assistant and request English output.
-3. Send the following prompt with your own details.
+**On your laptop**
 
-> Use the attached skill to set up a shared Notion hub under [private page link] for [A] and [B]. Use English labels and replies. I maintain official records. Keep sensitive details out. Check for existing pages first and wait for my approval before writing.
+> Write back to Notion. Topic is Weekend Photography. Students will photograph the same cup in two places. A projector is unconfirmed. Save this and return the record link.
 
-After approval, expect links to a hub, operating guide, handoff board and optional memory page. Ask A to run a fictional handoff test. Send its test prompt to B, then bring B’s reply back to A to verify the hidden test word. Verify write access separately.
+**On your phone**
 
-## Daily use
+> Read Notion for Weekend Photography. What will students photograph? What is still unconfirmed?
 
-- **Read Notion** (读取 Notion) summarizes the current topic without writing.
-- **Write back to Notion** (写回 Notion) saves progress to the matching handoff, checks the result and returns its link.
+If the second assistant mentions the cup and the projector, it retrieved the key details. Verify write access separately. For a stronger test, ask the first assistant to run the skill’s cross-tool test with a fresh check word.
 
-Spacing and capitalization are flexible. Name the topic in a fresh chat. If the topic is ambiguous, the assistant asks before selecting a record. Update the skill or your saved instructions without rebuilding the board.
+![Simulated handoff in Chinese using fictional data](docs/images/demo.gif)
 
-Longer prompts still work.
+## Everyday use
 
-- Tell A “Save our photography lesson progress to the handoff board.”
-- Tell B “Read the shared Notion hub and resume the photography lesson. Draft the opening.”
+- **Read Notion** summarizes progress, open questions and next steps. It does not execute pending tasks.
+- **Write back to Notion** updates the same topic, preserves notes and checks the saved record. If the topic is unclear, the assistant asks.
+- **Review Notion** is optional. It looks back over seven days and suggests up to three memory changes. You choose what to save. No background schedule is created.
 
-You initiate each handoff. There is no background sync or automatic file sharing. Keep pages private. Sensitivity labels do not enforce permissions.
+Only the summary and authorized links travel by default. For a short text, specify exactly which passage to include. A file on your laptop remains local unless you share it separately. Do not publish private pages to fix access problems.
 
-If this helped, star the repo or [share a sanitized test result](https://github.com/dxw1103/notion-multi-agent-shared-brain/issues/new/choose). Omit private links, personal data and credentials.
+## Using another tool?
 
-[MIT](LICENSE) · [@dxw1103](https://github.com/dxw1103)
+The author previously recorded Notion read/write access in personal setups with Grok Bot, Codex, Google Antigravity, WorkBuddy, Muse and Doubao. Full v1.3.0 imports and end-to-end handoffs remain unverified for these clients. [Test checklist in Chinese](examples/tools.md)
 
-[David · 定心丸聊 AI](https://github.com/dxw1103) · [Feedback](https://github.com/dxw1103/notion-multi-agent-shared-brain/issues/new/choose)
+Upgrading? Refresh your skill and saved instructions, keeping your own links. No need to rebuild the table. For repeated corrections, optionally try [Agent Self-Evolving Loop](https://github.com/dxw1103/agent-self-evolving-loop). These tools do not sync preferences automatically.
+
+[Feedback without private data](https://github.com/dxw1103/notion-multi-agent-shared-brain/issues/new/choose) · [David](https://github.com/dxw1103) · [MIT](LICENSE)

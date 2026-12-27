@@ -1,76 +1,129 @@
-![Notion Agent Brain · 多个 AI，一个共享大脑。换个 AI，不用再从头解释。](docs/images/cover.jpg)
-
 # Notion 多 Agent 共享大脑
 
-**[▶ 在线体验](https://dxw1103.github.io/notion-multi-agent-shared-brain/)　·　[下载 Skill ZIP](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip)　·　[复制 SKILL.md](SKILL.md)　·　[English](README_EN.md)**
+**电脑上聊到一半，换到手机，另一个 AI 还能接着做吗？**
 
-把任务进度留在自己的 Notion。换一个助手时，只需告诉它接手哪个主题。
+![电脑上的助手把摄影课进度记在共享笔记里，手机上的助手接着做](docs/images/device.png)
 
-## 日常只说两句
+你和电脑上的 AI 定好了摄影课练习，但还不知道教室有没有投影仪。出门后，你想让手机上的另一个 AI 写开场白。
 
-| 你说 | 助手做什么 |
-| --- | --- |
-| **读取 Notion** | 只读当前主题，告诉你进度、待确认项和下一步 |
-| **写回 Notion** | 把新进展写到同一主题，核对后返回记录链接 |
+> **电脑上说**　写回 Notion。<br>
+> **手机上说**　读取 Notion，周末手机摄影课。帮我写两句开场白。
 
-已连接 Notion 并加载 Skill 或配置好[四行指令](templates/custom-instructions.md)后就能用。写成「读取notion」「写回 notion」也可以。新对话里没有主题时，直接说「读取 Notion，周末手机摄影课」。有多个候选时，助手会先问你。
+手机上的 AI 读到「投影仪待确认」，就可以这样开场：
 
-从旧版升级无需重建交接板。更新 Skill，若使用了旧的自定义指令，请同步更新对应四行，保留自己的链接和其他设置。
+> 拿起手机，把同一个杯子放在窗边和房间深处，各拍一张。哪张照片里，杯子的影子边缘更清楚？
 
-## 上一个助手留下的限制，下一个能记住吗？
+这里的 **Notion** 是两个助手都能打开的私人笔记本。**Skill** 是一份给 AI 的说明书，教它把进度、没定的事和下一步写在同一页。你说了才交接，电脑里的文件不会自动上传。
 
-![摄影课接力模拟。A 写下投影仪待确认，B 读取后设计不用大屏幕的开场白。](docs/images/demo.gif)
+**[先试一遍，无需登录](https://dxw1103.github.io/notion-multi-agent-shared-brain/) · [下载说明书](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/SKILL.md) · [下载技能包 ZIP](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip) · [English](README_EN.md)**
 
-这是一个 **15 秒模拟演示**。策划助手知道投影仪还没定，写作助手能从交接板读到这条限制。于是它请学员直接用手机拍两张照片。
+## 第一次用，照着做
 
-[点开演示，自己走一遍 →](https://dxw1103.github.io/notion-multi-agent-shared-brain/)　无需登录，不连接 Notion。也可以[把虚构记录复制到新对话](examples/handoff-example.md)，试试你的 AI 会怎么开场。
+![三步入门。先连接 Notion，再把说明书交给 AI，最后换一个助手试读。](docs/images/start.png)
 
-## 第一次使用
+### 1. 先确认 AI 能打开你的 Notion
 
-1. **选一个能读写 Notion 的 AI。** 连接自己的私有工作区，准备一个私有父页面。自动搭建需要创建页面和数据库的权限。第二个工具需单独连接到同一份资料，只读也能接手。
-2. **交给它一份文件。** 下载上方 ZIP，解压后把 `SKILL.md` 作为附件发给它，或复制文件全文。支持文件夹式 Agent Skills 的工具可将解压出的整个目录放进其技能目录。无需运行脚本。
-3. **发这段话。** 把括号里的内容换成自己的选择。
+在 Notion 新建一页私人笔记，取名「我的接力测试」，随手写一句不敏感的话。在 AI 工具里连接 Notion，允许它访问这页。把页面链接发给它，问：
 
 ```text
-请按附件中的 Skill 帮我搭建 Notion 共享大脑。
-我用〈工具 A〉和〈工具 B〉，正式资料由我本人维护。
-放在〈私有父页链接〉下，敏感内容只留脱敏摘要。
-先只读检查已有内容，列出准备新建或补齐的项目，等我确认。
+请只读这页，告诉我标题和第一句话。打不开就告诉我，不要猜。
 ```
 
-确认后，你应收到主页、操作指南、交接板的链接，以及长期记忆入口或跳过说明。可以把[四行指令](templates/custom-instructions.md)填上链接后追加到常用工具。
+答对才说明能读。自动搭建还需要允许第一个助手在该页下新建页面和表格。手机上的助手也要单独连接，能读就能接手。**不要为了让 AI 打开笔记，把页面设为公开。**
 
-## 怎么知道另一个 AI 真读到了？
+### 2. 选一种方式，把说明书交给 AI
 
-对 A 说「请用一条虚构记录做跨工具验收，给我发给 B 的口令」。把口令发给 B，再把 B 的回复带回 A。A 会核对只放在记录里的验收词。有写权限时，还能检查 B 是否留下回执。
+| 你平常怎么用 AI？ | 选这一种就够了 |
+| --- | --- |
+| 会发附件 | [下载 SKILL.md](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/SKILL.md)，像发文档一样发给 AI |
+| 只能发文字 | [打开说明书](SKILL.md)，复制全文到对话框，再加上下面这段话 |
+| 工具里有「导入技能」 | [下载技能包](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/latest/download/notion-multi-agent-shared-brain.zip)。若要求文件夹，解压到名为 `notion-multi-agent-shared-brain` 的文件夹 |
 
-## 搭好之后，你会看到什么？
+把下面这段话发给第一个助手，填上自己的工具名和私人笔记链接。
 
-![模拟交接板，摄影课等待写作助手接手，另有两条不同状态的任务](docs/images/board.png)
+```text
+请按这份说明书帮我搭建 Notion 共享大脑。
+我在电脑用〈助手名〉，在手机用〈助手名〉。
+放在〈粘贴私人笔记链接〉下面。正式资料由我维护，敏感内容只留脱敏摘要。
+先检查有没有建过，列出你准备做的事，等我确认再动手。
+```
 
-上图是演示页截图，使用虚构数据，表格仅展示八个字段中的五个。点击演示页里的「展开摄影课的五段交接记录」可查看正文。
+确认后，你应该收到 **主页、操作指南、交接板** 的链接。交接板就是任务表，每件事占一行。长期记忆可以先跳过。把生成的[四行指令](templates/custom-instructions.md)补上链接，放进两个助手的自定义指令里。没有这个设置，就在新对话开头粘贴一次。
+
+### 3. 换个助手，检查有没有接上
+
+在电脑上发第一段。等拿到交接记录链接，再到手机的新对话里发第二段。
+
+```text
+写回 Notion。主题是「周末手机摄影课」。练习是给同一个杯子拍两张照片。
+投影仪还没确认。下一步请手机上的助手写开场白。保存后把记录链接给我。
+```
+
+```text
+读取 Notion，周末手机摄影课。练习要拍什么？还有什么没确认？
+```
+
+如果手机能说出「同一个杯子」和「投影仪待确认」，这次试读就成功了。手机只读也可以，写回权限需要另外测试。
+
+![15 秒虚构演示，电脑写入摄影课进度，手机读取后写开场白](docs/images/demo.gif)
+
+[打开互动演示，展开交接记录并做一道小测验](https://dxw1103.github.io/notion-multi-agent-shared-brain/) · [没有 Notion？用虚构记录试一遍](examples/handoff-example.md)
+
+## 平时只要记住两句话
+
+| 你说 | AI 会做什么 |
+| --- | --- |
+| **读取 Notion** | 告诉你做到哪了、什么还没定、下一步是什么。只读，不执行待办 |
+| **写回 Notion** | 更新当前任务，保留备注和附件，重新打开核对后给你链接 |
+
+写成「读取notion」「写回 notion」也可以。新对话里记得补上主题。遇到同名记录，助手会先问你。
+
+## 手机上能看到电脑里的文件吗？
+
+![摘要能接力，指定的短文可按需写入，原文件需要另给可访问的链接](docs/images/files.png)
+
+想让手机接着改稿，可以说 **「写回 Notion，把刚才确认的两句开场白原文也放进去，其他聊天不要放。」** 如果是课件、视频或表格，请给接手人有权访问的链接。只有本机文件名时，手机上的助手只能用摘要继续。
+
+## 常见问题
 
 <details>
-<summary>查看共享大脑主页和操作指南示例</summary>
+<summary>找不到记录、没有写入权限，怎么办？</summary>
 
-![演示主页](docs/images/home.png)
-
-![演示操作指南](docs/images/guide.png)
+先把同一条交接记录的链接发给第二个助手，确认它连接的是同一个工作区。能读不能写时，请它生成草稿，你可以自己贴进交接板。单独上传说明书不会授予 Notion 权限。
 
 </details>
 
-## 两个助手就能开始
+<details>
+<summary>哪些工具试过？如何判断自己的版本能不能用？</summary>
 
-原来的长口令依然有效。开工说「先读共享大脑，接手周末手机摄影课」，收工说「把周末手机摄影课写回交接板」。你可以按实际需要分配下图中的角色，同一个助手也能兼任。
+作者在个人环境中记录过 Grok Bot、Codex、Google Antigravity、WorkBuddy、Muse、豆包的 Notion 读写实践。不同客户端、账号和权限可能不同。尚未逐个验证 v1.3.0 的技能导入与完整接力。
 
-![你做决定，统筹、任务和伴随助手按权限使用指南、交接板和可选长期记忆。](docs/images/architecture.jpg)
+[查看六个工具的试用方法和验证清单](examples/tools.md)
 
-![使用前要复制对话并重复约束，使用后按主题读取已记录的方案和限制。](docs/images/compare.jpg)
+</details>
 
-**使用边界**　每次接力由你发起。这个 Skill 不会在后台同步聊天、上传本地文件或授予权限。找不到记录时先核对工作区和页面访问权。请勿为了联调把页面设为公开。敏感级别只是标签，不能替代访问控制。
+<details>
+<summary>交接板和操作指南长什么样？</summary>
 
-## 帮助下一位用户
+下面是虚构示例。表格只展开了常看的五列。
 
-跑通一次接力后，欢迎点 **Star** 收藏。更有用的是[留下一条脱敏反馈](https://github.com/dxw1103/notion-multi-agent-shared-brain/issues/new/choose)，告诉大家你用了哪两个工具、读到了什么、卡在哪一步。请勿贴私人链接或真实任务内容。
+![交接板](docs/images/board.png)
+![主页](docs/images/home.png)
+![操作指南](docs/images/guide.png)
+![多个助手的分工](docs/images/architecture.jpg)
+![交接前后对比](docs/images/compare.jpg)
 
-作者　[David · 定心丸聊 AI](https://github.com/dxw1103)　 /　 [MIT](LICENSE) · [@dxw1103](https://github.com/dxw1103)
+</details>
+
+<details>
+<summary>想每周回顾一次，或已经在用旧版？</summary>
+
+说「复盘 Notion」，助手会回顾近七天的进度，最多提出三条值得长期记住的建议。没有新发现可以一条也不提。由你决定保存哪一条。不会自动定时运行。[看一份周报示例](templates/weekly-review.md)
+
+旧版用户更新说明书和已保存的四行指令即可，保留自己的链接，无需重建表格。原来的长口令仍可用。
+
+</details>
+
+如果帮你省下了一次重复解释，欢迎点 **Star**。也欢迎[告诉我在哪一步卡住了](https://github.com/dxw1103/notion-multi-agent-shared-brain/issues/new/choose)，请用虚构例子，别贴私人链接。
+
+[David · 定心丸聊 AI](https://github.com/dxw1103) · [MIT](LICENSE) · [完整离线演示包](https://github.com/dxw1103/notion-multi-agent-shared-brain/releases/tag/v1.3.0)
